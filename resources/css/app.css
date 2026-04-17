@@ -1,0 +1,205 @@
+@import "tailwindcss" {
+    preflight: false;
+}
+@import "../../vendor/livewire/flux/dist/flux.css";
+
+@source "../views/**/*.blade.php";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
+
+/* Gallery Grid Component */
+.gallery-grid-component {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 0;
+}
+
+.gallery-item-component {
+    transition: all 0.3s ease;
+}
+
+.gallery-item-component:hover .gallery-link-component img {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .gallery-grid-component {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+}
+
+/* News carousel styles */
+.news-carousel {
+    --carousel-gap: 1rem;
+}
+.news-carousel .slide img {
+    display: block;
+}
+.news-carousel .nav-btn {
+    background: #fff;
+    border-radius: 9999px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+    padding: 0.5rem;
+}
+.news-carousel .carousel-dots {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+.news-carousel .carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #000;
+    border: 0;
+    opacity: 1;
+}
+.news-carousel .carousel-dot.opacity-50 {
+    opacity: 0.5;
+}
+
+/* Additional carousel rules (copied from public/css/style.css) */
+.news-carousel .carousel-container {
+    overflow: hidden;
+}
+.news-carousel .carousel-track {
+    display: flex;
+    gap: 1rem;
+    transition: transform 0.1s linear;
+    will-change: transform;
+}
+.news-carousel .carousel-card {
+    border: 1px solid #eee;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    display: block;
+}
+.news-carousel .carousel-card-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 0.5rem;
+    border-radius: 6px;
+}
+.news-carousel .carousel-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.news-carousel .carousel-excerpt {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+.news-carousel .carousel-link {
+    display: inline-block;
+    margin-top: 0.6rem;
+    color: #1d4ed8;
+}
+.news-carousel .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    font-size: 20px;
+    line-height: 1;
+}
+.news-carousel .carousel-arrow.left {
+    left: 0.5rem;
+}
+.news-carousel .carousel-arrow.right {
+    right: 0.5rem;
+}
+.news-carousel .carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #000;
+    border: none;
+    display: inline-block;
+}
+.news-carousel .carousel-dot[aria-pressed="false"] {
+    opacity: 0.45;
+}
+
+@media (max-width: 991px) {
+    .news-carousel .carousel-card-img {
+        height: 140px;
+    }
+}

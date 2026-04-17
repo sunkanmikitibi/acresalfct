@@ -1,0 +1,76 @@
+.infographic-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 20px;
+    margin: 40px 0;
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.02);
+}
+
+.infographic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .infographic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.infographic-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 30px;
+    border-radius: 15px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.infographic-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border-color: var(--accent-color);
+}
+
+.infographic-card i {
+    font-size: 2.5rem;
+    color: var(--inst-blue);
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.infographic-card:hover i {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.stat-value {
+    font-size: 2.8rem;
+    font-weight: 800;
+    font-family: "Outfit", sans-serif;
+    color: var(--primary-color);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--inst-blue-light);
+    margin-bottom: 15px;
+}
+
+.stat-desc {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
